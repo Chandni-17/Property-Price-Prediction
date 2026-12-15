@@ -1,10 +1,10 @@
 # Property Price Prediction using Linear Regression
 
-An academic machine-learning project that compares simple and multiple linear regression models for predicting California median house values.
+An academic machine-learning project and Streamlit dashboard that compares simple and multiple linear regression baselines for historical California median house values.
 
 ## Project Overview
 
-The notebook explores the California Housing dataset, prepares its numeric and categorical features, and evaluates two `LinearRegression` models. The simple model uses median income alone; the multiple model uses the remaining dataset features.
+The notebook and dashboard use the California Housing dataset, prepare its numeric and categorical features, and evaluate two `LinearRegression` models. The simple model uses median income alone; the multiple model uses the remaining dataset features. The dashboard reuses the tested training and prediction functions in `model_utils.py`.
 
 ## Student Details
 
@@ -42,7 +42,7 @@ The notebook identifies the data as the California Housing dataset. Its recorded
 
 The notebook's recorded target-value summary is a mean of **206,855.82**, a median of **179,700**, a minimum of **14,999**, and a maximum of **500,001**. These are dataset values, not model predictions.
 
-The existing CSV in this project folder is named `Data_file - data_file.csv`. **The notebook currently reads `Data_file.csv`**, so the filenames do not match. The notebook and CSV have intentionally not been modified for this documentation-only task; align the filename or notebook path before running it.
+The CSV is named `Data_file.csv`, which is loaded relative to the project directory by `model_utils.py`.
 
 ## Technologies Used
 
@@ -53,13 +53,16 @@ The existing CSV in this project folder is named `Data_file - data_file.csv`. **
 - Matplotlib
 - Seaborn
 - scikit-learn
+- Streamlit
 
 ## Project Folder Structure
 
 ```text
 Property_Price_Prediction/
 ├── Property_Price_Prediction.ipynb
-├── Data_file - data_file.csv
+├── Data_file.csv
+├── app.py
+├── model_utils.py
 ├── Data Information.pdf
 ├── Property_Price_Prediction.pdf
 ├── README.md
@@ -135,13 +138,26 @@ In these recorded results, the multiple linear regression model has lower MAE an
 
 ## How to Run the Project
 
-First resolve the CSV filename mismatch described in [Dataset Description](#dataset-description). Then, from the project folder with the virtual environment activated, start Jupyter:
+### Streamlit dashboard
+
+From the project folder with the virtual environment activated, install dependencies if needed and run:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+The dashboard includes Overview, Property Price Prediction, Model Performance, Dataset Analysis, and About Project pages. Dataset loading is cached as data, and the two baseline models are trained once per app process and cached as a resource. The displayed metrics are calculated dynamically from the original held-out split.
+
+### Original notebook
+
+To open and run the notebook, start Jupyter from the project folder:
 
 ```bash
 jupyter notebook
 ```
 
-Open `Property_Price_Prediction.ipynb` in the browser and run its cells from top to bottom. Running the notebook trains the models; the metrics in this README are the notebook's existing recorded results.
+Open `Property_Price_Prediction.ipynb` in the browser and run its cells from top to bottom. The notebook remains unchanged.
 
 ## Conclusion
 
@@ -149,10 +165,11 @@ The project demonstrates how a one-feature baseline and a multiple-feature linea
 
 ## Limitations
 
-- The notebook's CSV path does not match the CSV filename currently in the project folder; the path must be aligned before execution.
-- The notebook uses linear regression, which may not capture complex or nonlinear housing-price relationships.
-- The California Housing dataset has a capped maximum target value of 500,001 in the recorded summary.
-- The reported results are from the notebook's saved outputs and have not been independently reproduced as part of this README update.
+- The notebook calculates the `total_bedrooms` median and discovers categorical levels before the train-test split. This leaks test-set information into preprocessing; the dashboard preserves that methodology for academic baseline comparison.
+- The random row split does not test performance in geographically separate areas, and nearby census blocks may be correlated.
+- The data describes census-block aggregates rather than individual properties.
+- The target values are capped at $500,001, limiting interpretation of high-value properties.
+- Predictions describe historical dataset patterns and are not current individual property valuations.
 
 ## Future Scope
 
